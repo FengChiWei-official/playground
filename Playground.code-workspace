@@ -1,22 +1,26 @@
 {
-	"folders": [
-		{
-			"name": "Haskell",
-			"path": "./FP/Haskell"
-		},
-		{
-			"name": "Lean4",
-			"path": "./FP/Lean4"
-		},
-		{
-			"name": "CPP",
-			"path": "OOP/CPP"
-		},
-		{
-			"name": "Python",
-			"path": "OOP/Python"
-		}
-		
-	],
-	"settings": {}
+  "folders": [
+    {
+      "name": "Haskell",
+      "path": "./FP/Haskell"
+    },
+    {
+      "name": "Lean4",
+      "path": "./FP/Lean4"
+    },
+    {
+      "name": "CPP",
+      "path": "./OOP/CPP"
+    },
+    {
+      "name": "Python",
+      "path": "./OOP/Python"
+    }
+  ],
+  "settings": {
+    "cSpell.words": [
+      "foldr",
+      "unfoldr"
+    ]
+  }
 }

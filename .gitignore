@@ -21,3 +21,20 @@ cabal.project.local
 cabal.project.local~
 .HTF/
 .ghc.environment.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# C/C++
+*.out
+*.exe
+build/
+
+# Lean
+.lake/
+
+# OS
+.DS_Store
