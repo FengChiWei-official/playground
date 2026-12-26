@@ -9,6 +9,34 @@ int2Digit x = go x []
                     n' = n `div` 10
                     dig = n `mod` 10
 
+-- 改进版本
+
+int2Digit' :: Integer -> [Integer]
+
+int2Digit' x = goWithState [] x
+    where 
+        goWithState :: [Integer] -> (Integer -> [Integer])
+        goWithState acc 0 = acc
+        goWithState acc x = goWithState (remaining': acc) x'
+            where
+                remaining' = mod x 10
+                x' = div x 10
+
+-- 本质
+
+unfoldl' :: (Applicative m, Monoid (m a)) => (b -> Maybe (b, a)) -> b -> m a
+unfoldl' step = go mempty
+  where
+    go acc seed = case step seed of
+      Nothing            -> acc
+      Just (nextSeed, x) -> go (pure x <> acc) nextSeed
+
+int2Digit'' :: Integer -> [Integer]
+int2Digit'' x = unfoldl' step x
+    where
+        step 0 = Nothing
+        step x = Just (div x 10, mod x 10)
+
 myReverse :: [a] -> [a]
 myReverse [] = []
 myReverse xs = go xs []
