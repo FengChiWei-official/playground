@@ -2,19 +2,29 @@
 
 module Log where
 
-import Control.Applicative
+-- import Control.Applicative
 
-data MessageType = Info
-                 | Warning
-                 | Error Int
+newtype Severity = Severity Int
   deriving (Show, Eq)
 
-type TimeStamp = Int
 
+-- 学习和类型的使用。
+-- 这往往被其他语言实践忽略
+data MessageType = Info
+                 | Warning
+                 | Error Severity
+  deriving (Show, Eq)
+
+newtype TimeStamp = TimeStamp Int
+  deriving(Show, Eq)
+
+
+-- 和类型， 类似Maybe
 data LogMessage = LogMessage MessageType TimeStamp String
                 | Unknown String
   deriving (Show, Eq)
 
+-- 树一般都是把Leaf定义为一般意义上的null（节点的空指针域）
 data MessageTree = Leaf
                  | Node MessageTree LogMessage MessageTree
   deriving (Show, Eq)
@@ -22,8 +32,8 @@ data MessageTree = Leaf
 -- | @testParse p n f@ tests the log file parser @p@ by running it
 --   on the first @n@ lines of file @f@.
 testParse :: (String -> [LogMessage])
-          -> Int
-          -> FilePath
+          -> Int -- lines to be prase
+          -> FilePath 
           -> IO [LogMessage]
 testParse parse n file = take n . parse <$> readFile file
 
