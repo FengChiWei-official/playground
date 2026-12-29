@@ -1,3 +1,5 @@
+module High where
+
 import Data.List (unfoldr)
 -- Practicing applying Wholemeal Programming
 

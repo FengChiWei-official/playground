@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "haskell.haskell",
+    "leanprover.lean4",
+    "llvm-vs-code-extensions.vscode-clangd",
+    "ms-vscode.cmake-tools",
+    "ms-python.python"
+  ]
+}
